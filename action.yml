@@ -1,0 +1,136 @@
+name: 'BridgedAI Register Artifact'
+description: 'Register build artifacts with BridgedAI using digest-first metadata (no blob upload).'
+author: 'BridgedAI'
+branding:
+  icon: 'package'
+  color: 'blue'
+inputs:
+  api-url:
+    description: 'BridgedAI API base URL. Defaults to https://api.bridgedai.io when omitted.'
+    required: false
+    default: 'https://api.bridgedai.io'
+  access-token:
+    description: 'BridgedAI access token (from auth-action).'
+    required: false
+  api-key:
+    description: 'BridgedAI API key (alternative to access-token).'
+    required: false
+  organization-id:
+    description: 'BridgedAI organization id (org_<uuid>).'
+    required: true
+  artifact-name:
+    description: 'Human-readable artifact name.'
+    required: false
+  artifact-type:
+    description: 'Artifact type (container_image, workflow_artifact, release_asset, sbom, package, binary, …).'
+    required: false
+    default: 'unknown'
+  artifact-path:
+    description: 'Local file path for SHA-256 digest computation (workspace-relative).'
+    required: false
+  artifact-uri:
+    description: 'Non-secret artifact URI reference.'
+    required: false
+  artifact-url:
+    description: 'Non-secret download or registry URL (not treated as trust proof).'
+    required: false
+  artifact-digest:
+    description: 'Immutable artifact digest (sha256:… or 64-char hex).'
+    required: false
+  digest-algorithm:
+    description: 'Digest algorithm when digest is supplied (default sha256).'
+    required: false
+    default: 'sha256'
+  image-name:
+    description: 'Container image name (repository path without tag).'
+    required: false
+  image-tag:
+    description: 'Container image tag (mutable; prefer image-digest).'
+    required: false
+  image-digest:
+    description: 'Container image digest (sha256:…).'
+    required: false
+  package-name:
+    description: 'Package name for package artifacts.'
+    required: false
+  package-version:
+    description: 'Package version.'
+    required: false
+  sbom-path:
+    description: 'Local SBOM file path hint (metadata only; use sbom-action to ingest).'
+    required: false
+  provenance-path:
+    description: 'Local provenance file path hint (metadata only).'
+    required: false
+  attestation-path:
+    description: 'Local attestation file path hint (metadata only).'
+    required: false
+  registry:
+    description: 'Registry id (ghcr, ecr, …).'
+    required: false
+  registry-url:
+    description: 'Registry base URL.'
+    required: false
+  version:
+    description: 'Artifact version string.'
+    required: false
+  tag:
+    description: 'Generic tag label.'
+    required: false
+  build-id:
+    description: 'BridgedAI build id to link artifact.'
+    required: false
+  project-id:
+    description: 'BridgedAI project id.'
+    required: false
+  repository-id:
+    description: 'BridgedAI repository id when known.'
+    required: false
+  runner-id:
+    description: 'BridgedAI runner id from register-runner-action.'
+    required: false
+  correlation-id:
+    description: 'Correlation id for evidence chain linking.'
+    required: false
+  mode:
+    description: 'production | observe | mock'
+    required: false
+    default: 'production'
+  fail-on-error:
+    description: 'Fail the workflow step when registration fails (default false).'
+    required: false
+    default: 'false'
+  dry-run:
+    description: 'Validate payload and write local signals without POSTing to the API.'
+    required: false
+    default: 'false'
+  emit-demo-signals:
+    description: 'Tag emitted signals with dataSource=demo.'
+    required: false
+    default: 'false'
+outputs:
+  artifact-id:
+    description: 'BridgedAI artifact id when registered via API.'
+  artifact-digest:
+    description: 'Normalized artifact digest.'
+  artifact-type:
+    description: 'Registered artifact type/kind.'
+  immutable-reference:
+    description: 'Digest-based immutable reference when available.'
+  mutable-reference:
+    description: 'Tag-based reference when only mutable identifiers exist.'
+  registration-status:
+    description: 'created | deduplicated | observe | dry-run | mock | failed'
+  newly-registered:
+    description: 'true when a new artifact record was created; false when backend deduplicated an existing artifact'
+  verification-status:
+    description: 'registered | partial | unverified | unknown'
+  dashboard-url:
+    description: 'API deep link to artifact resource when available.'
+  correlation-id:
+    description: 'Correlation id echoed from input.'
+  warnings:
+    description: 'Semicolon-separated registration warnings.'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
